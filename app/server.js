@@ -6,6 +6,7 @@ import ruta from "./routes/index.js";
 const app = express();
 
 app.set("port", config.port);
+app.use(express.json());
 
 app.use(ruta);
 
