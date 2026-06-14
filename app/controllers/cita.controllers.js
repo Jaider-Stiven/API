@@ -37,10 +37,13 @@ export const consultarCita = async (req, res) => {
     }
 };
 
-export const eliminarCita = (req, res) => {
-    res.send({
-        "id": 1,
-        "cita": "REGISTRO ELIMINADO",
-        "telefono": "XXXXX"
-    });
+export const eliminarCita = async (req, res) => {
+    try {
+        const id = req.body.id
+        const result = await pool.query(`delete from cita where id = ${id}`);
+        res.json(result)
+    } catch (error) {
+        res.status(500).json({ "error": error.message || "Error interno del servidor" });
+
+    }
 };

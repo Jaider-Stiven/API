@@ -8,9 +8,9 @@ import { Router } from "express";
 
 const route = Router();
 
-route.get("/:id/:fecha", consultarCita);
+route.get("/", consultarCita);
 route.post("/", insertarCita);
-route.delete("/:id", eliminarCita);
+route.delete("/", eliminarCita);
 route.patch("/", modificarCita);
 
 export default route;
